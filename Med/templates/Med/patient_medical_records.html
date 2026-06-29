@@ -1,0 +1,46 @@
+{% extends 'Med/base.html' %}
+
+{% block content %}
+<h1 class="mb-4">История болезней</h1>
+
+{% if records %}
+    {% for record in records %}
+        <div class="card mb-3">
+            <div class="card-header bg-light">
+                <div class="d-flex justify-content-between">
+                    <strong>{{ record.record_date|date:"d.m.Y H:i" }}</strong>
+                    <span>Врач: {{ record.doctor.get_full_name }}</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Жалобы:</strong></p>
+                        <p>{{ record.complaints|default:"-"|linebreaks }}</p>
+                        
+                        <p><strong>Анамнез:</strong></p>
+                        <p>{{ record.anamnesis|default:"-"|linebreaks }}</p>
+                        
+                        <p><strong>Осмотр:</strong></p>
+                        <p>{{ record.examination|default:"-"|linebreaks }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Диагноз:</strong></p>
+                        <p class="text-primary">{{ record.diagnosis|default:"-" }}</p>
+                        
+                        <p><strong>Лечение:</strong></p>
+                        <p>{{ record.treatment|default:"-"|linebreaks }}</p>
+                        
+                        <p><strong>Рекомендации:</strong></p>
+                        <p>{{ record.recommendations|default:"-"|linebreaks }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info">История болезней пуста</div>
+{% endif %}
+
+<a href="{% url 'patient_dashboard' %}" class="btn btn-secondary">Назад</a>
+{% endblock %}

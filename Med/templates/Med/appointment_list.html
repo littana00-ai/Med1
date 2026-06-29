@@ -1,0 +1,74 @@
+{% extends 'Med/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Записи на прием</h1>
+    <a href="{% url 'appointment_create' %}" class="btn btn-primary">Создать запись</a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="get" class="d-flex">
+            <input type="text" name="search" class="form-control me-2" placeholder="Поиск по пациенту или врачу..." value="{{ request.GET.search }}">
+            <button type="submit" class="btn btn-outline-primary">Поиск</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <form method="get">
+            <select name="status" class="form-select" onchange="this.form.submit()">
+                <option value="">Все статусы</option>
+                <option value="scheduled" {% if request.GET.status == 'scheduled' %}selected{% endif %}>Запланированы</option>
+                <option value="completed" {% if request.GET.status == 'completed' %}selected{% endif %}>Завершены</option>
+                <option value="cancelled" {% if request.GET.status == 'cancelled' %}selected{% endif %}>Отменены</option>
+                <option value="missed" {% if request.GET.status == 'missed' %}selected{% endif %}>Неявки</option>
+            </select>
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Дата и время</th>
+                <th>Пациент</th>
+                <th>Врач</th>
+                <th>Причина</th>
+                <th>Статус</th>
+                <th>Действия</th>
+            </thead>
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.appointment_date }}</td>
+                <td>{{ appointment.patient.get_full_name }}</td>
+                <td>{{ appointment.doctor.get_full_name }}</td>
+                <td>{{ appointment.reason|truncatechars:50 }}</td>
+                <td>
+                    {% if appointment.status == 'completed' %}
+                        <span class="badge bg-success">{{ appointment.get_status_display }}</span>
+                    {% elif appointment.status == 'cancelled' %}
+                        <span class="badge bg-danger">{{ appointment.get_status_display }}</span>
+                    {% elif appointment.status == 'missed' %}
+                        <span class="badge bg-secondary">{{ appointment.get_status_display }}</span>
+                    {% else %}
+                        <span class="badge bg-primary">{{ appointment.get_status_display }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <a href="{% url 'appointment_detail' appointment.id %}" class="btn btn-info">Просмотр</a>
+                        <a href="{% url 'appointment_edit' appointment.id %}" class="btn btn-warning">Ред.</a>
+                        <a href="{% url 'appointment_delete' appointment.id %}" class="btn btn-danger">Удалить</a>
+                    </div>
+                 </td>
+             </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">Записи не найдены</td>
+             </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

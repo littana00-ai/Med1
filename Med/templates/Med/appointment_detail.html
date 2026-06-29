@@ -1,0 +1,77 @@
+{% extends 'Med/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Детали записи на прием</h1>
+    <div>
+        <a href="{% url 'appointment_edit' appointment.id %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'appointment_delete' appointment.id %}" class="btn btn-danger">Удалить</a>
+        <a href="{% url 'appointment_list' %}" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Информация о записи</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Дата и время:</strong> {{ appointment.appointment_date }}</p>
+                <p><strong>Статус:</strong> 
+                    {% if appointment.status == 'completed' %}
+                        <span class="badge bg-success">{{ appointment.get_status_display }}</span>
+                    {% elif appointment.status == 'cancelled' %}
+                        <span class="badge bg-danger">{{ appointment.get_status_display }}</span>
+                    {% elif appointment.status == 'missed' %}
+                        <span class="badge bg-secondary">{{ appointment.get_status_display }}</span>
+                    {% else %}
+                        <span class="badge bg-primary">{{ appointment.get_status_display }}</span>
+                    {% endif %}
+                </p>
+                <p><strong>Причина обращения:</strong></p>
+                <p>{{ appointment.reason|linebreaks }}</p>
+                {% if appointment.diagnosis %}
+                <p><strong>Диагноз:</strong></p>
+                <p>{{ appointment.diagnosis|linebreaks }}</p>
+                {% endif %}
+                {% if appointment.treatment %}
+                <p><strong>Назначенное лечение:</strong></p>
+                <p>{{ appointment.treatment|linebreaks }}</p>
+                {% endif %}
+                {% if appointment.notes %}
+                <p><strong>Заметки:</strong></p>
+                <p>{{ appointment.notes|linebreaks }}</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Информация о пациенте</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>ФИО:</strong> {{ appointment.patient.get_full_name }}</p>
+                <p><strong>Телефон:</strong> {{ appointment.patient.phone|default:"не указан" }}</p>
+                <p><strong>Email:</strong> {{ appointment.patient.email|default:"не указан" }}</p>
+                <a href="{% url 'patient_detail' appointment.patient.id %}" class="btn btn-sm btn-info">Перейти к карте пациента</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5>Информация о враче</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>ФИО:</strong> {{ appointment.doctor.get_full_name }}</p>
+                <p><strong>Специализация:</strong> {{ appointment.doctor.get_specialization_display }}</p>
+                <p><strong>Кабинет:</strong> {{ appointment.doctor.office_number|default:"не указан" }}</p>
+                <p><strong>Телефон:</strong> {{ appointment.doctor.phone|default:"не указан" }}</p>
+                <a href="{% url 'doctor_detail' appointment.doctor.id %}" class="btn btn-sm btn-info">Перейти к карте врача</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

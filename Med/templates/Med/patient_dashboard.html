@@ -1,0 +1,74 @@
+{% extends 'Med/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Личный кабинет</h1>
+    <span class="badge bg-info fs-5">{{ patient.get_full_name }}</span>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Мои данные</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>ФИО:</strong> {{ patient.get_full_name }}</p>
+                <p><strong>Дата рождения:</strong> {{ patient.birth_date|default:"не указана" }}</p>
+                <p><strong>Телефон:</strong> {{ patient.phone|default:"не указан" }}</p>
+                <p><strong>Email:</strong> {{ patient.email|default:"не указан" }}</p>
+                <p><strong>Адрес:</strong> {{ patient.address|default:"не указан" }}</p>
+                <a href="{% url 'patient_edit_profile' %}" class="btn btn-sm btn-warning">Редактировать</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Последние записи на прием</h5>
+            </div>
+            <div class="card-body">
+                {% if appointments %}
+                    <div class="list-group">
+                        {% for appointment in appointments %}
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between">
+                                    <strong>{{ appointment.appointment_date|date:"d.m.Y H:i" }}</strong>
+                                    <span class="badge bg-{% if appointment.status == 'completed' %}success{% elif appointment.status == 'cancelled' %}danger{% else %}primary{% endif %}">
+                                        {{ appointment.get_status_display }}
+                                    </span>
+                                </div>
+                                <p><strong>Врач:</strong> {{ appointment.doctor.get_full_name }}</p>
+                                <p><strong>Причина:</strong> {{ appointment.reason|truncatechars:100 }}</p>
+                                <a href="{% url 'appointment_detail' appointment.id %}" class="btn btn-sm btn-info">Подробнее</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">Нет записей на прием</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Быстрые ссылки</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <a href="{% url 'patient_appointments' %}" class="btn btn-outline-primary w-100 mb-2">Все мои записи</a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{% url 'patient_medical_records' %}" class="btn btn-outline-success w-100 mb-2">История болезней</a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{% url 'patient_prescriptions' %}" class="btn btn-outline-warning w-100">Мои рецепты</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

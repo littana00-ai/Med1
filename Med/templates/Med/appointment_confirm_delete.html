@@ -1,0 +1,28 @@
+{% extends 'Med/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h3 class="text-center">Подтверждение удаления</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-center">Вы уверены, что хотите удалить запись на прием?</p>
+                <p><strong>Дата и время:</strong> {{ appointment.appointment_date }}</p>
+                <p><strong>Пациент:</strong> {{ appointment.patient.get_full_name }}</p>
+                <p><strong>Врач:</strong> {{ appointment.doctor.get_full_name }}</p>
+                <p><strong>Причина:</strong> {{ appointment.reason|truncatechars:100 }}</p>
+                <p class="text-center text-danger mt-3">Это действие нельзя отменить!</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger">Да, удалить</button>
+                        <a href="{% url 'appointment_detail' appointment.id %}" class="btn btn-secondary">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

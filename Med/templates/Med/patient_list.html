@@ -1,0 +1,47 @@
+{% extends 'Med/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Список пациентов</h1>
+    {% if user.is_staff or user.is_superuser or user.doctor %}
+        <a href="{% url 'patient_create' %}" class="btn btn-primary">Добавить пациента</a>
+    {% endif %}
+</div>
+
+<form method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="search" class="form-control" placeholder="Поиск по фамилии, имени или телефону..." value="{{ request.GET.search }}">
+        <button type="submit" class="btn btn-outline-primary">Поиск</button>
+    </div>
+</form>
+
+<div class="row">
+    {% for patient in patients %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ patient.last_name }} {{ patient.first_name }} {{ patient.patronymic }}</h5>
+                <p class="card-text">
+                    <strong>Дата рождения:</strong> {{ patient.birth_date|default:"не указана" }}<br>
+                    <strong>Телефон:</strong> {{ patient.phone|default:"не указан" }}<br>
+                    <strong>Email:</strong> {{ patient.email|default:"не указан" }}
+                </p>
+                <div class="btn-group" role="group">
+                    <a href="{% url 'patient_detail' patient.id %}" class="btn btn-sm btn-info">Подробнее</a>
+                    {% if user.is_staff or user.is_superuser or user.doctor %}
+                        <a href="{% url 'patient_edit' patient.id %}" class="btn btn-sm btn-warning">Редактировать</a>
+                    {% endif %}
+                    {% if user.is_staff or user.is_superuser %}
+                        <a href="{% url 'patient_delete' patient.id %}" class="btn btn-sm btn-danger">Удалить</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">Пациенты не найдены</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

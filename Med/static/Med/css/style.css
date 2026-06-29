@@ -1,0 +1,212 @@
+body {
+    background-color: #000000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background-color: #000000 !important;
+    border-bottom: 3px solid #ffd700;
+}
+
+.navbar-brand {
+    color: #ffd700 !important;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar-brand i {
+    color: #ffd700;
+}
+
+.nav-link {
+    color: #ffffff !important;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    background-color: #ffd700;
+    color: #000000 !important;
+    border-radius: 8px;
+}
+
+.card {
+    background-color: #1a1a1a;
+    border: 1px solid #ffd700;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+}
+
+.card-header {
+    background-color: #000000;
+    color: #ffd700;
+    border-bottom: 2px solid #ffd700;
+    font-weight: bold;
+}
+
+.card-body {
+    color: #cccccc;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #ffd700;
+    color: #000000;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #e6c200;
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    border: 2px solid #ffd700;
+    color: #ffd700;
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background-color: #ffd700;
+    color: #000000;
+}
+
+.form-control, .form-select {
+    background-color: #2d2d2d;
+    border: 1px solid #ffd700;
+    color: #ffffff;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #2d2d2d;
+    border-color: #ffd700;
+    box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    color: #ffffff;
+}
+
+.form-label {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.table {
+    background-color: #1a1a1a;
+    color: #cccccc;
+}
+
+.table thead th {
+    background-color: #000000;
+    color: #ffd700;
+    border-bottom: 2px solid #ffd700;
+}
+
+.table tbody tr:hover {
+    background-color: #2d2d2d;
+}
+
+.alert-success {
+    background-color: #155724;
+    color: #d4edda;
+    border: none;
+}
+
+.alert-danger {
+    background-color: #721c24;
+    color: #f8d7da;
+    border: none;
+}
+
+.alert-warning {
+    background-color: #856404;
+    color: #fff3cd;
+    border: none;
+}
+
+.alert-info {
+    background-color: #0c5460;
+    color: #d1ecf1;
+    border: none;
+}
+
+footer {
+    background-color: #000000;
+    color: #888888;
+    border-top: 1px solid #ffd700;
+    margin-top: 3rem;
+    padding: 2rem 0;
+}
+
+.badge.bg-success {
+    background-color: #28a745 !important;
+}
+
+.badge.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+.badge.bg-primary {
+    background-color: #ffd700 !important;
+    color: #000000;
+}
+
+.badge.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+.stat-card {
+    background-color: #1a1a1a;
+    border: 1px solid #ffd700;
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card i {
+    color: #ffd700;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.stat-card h2 {
+    color: #ffd700;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.stat-card p {
+    color: #cccccc;
+}
+
+.progress {
+    background-color: #2d2d2d;
+}
+
+.progress-bar {
+    background-color: #ffd700;
+    color: #000000;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .stat-card h2 {
+        font-size: 1.5rem;
+    }
+}

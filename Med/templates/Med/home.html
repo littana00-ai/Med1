@@ -1,0 +1,57 @@
+{% extends 'Med/base.html' %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-4">Добро пожаловать в Медицинскую информационную систему</h1>
+    <p class="lead">Современное решение для управления медицинским учреждением</p>
+    
+    {% if not user.is_authenticated %}
+        <div class="mt-4">
+            <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Войти в систему</a>
+            <a href="{% url 'register' %}" class="btn btn-outline-primary btn-lg">Зарегистрироваться</a>
+        </div>
+    {% else %}
+        <div class="mt-4">
+            {% if user.is_staff %}
+                <a href="{% url 'admin:index' %}" class="btn btn-primary btn-lg">Перейти в админ-панель</a>
+            {% elif user.doctor %}
+                <a href="{% url 'doctor_appointments' %}" class="btn btn-primary btn-lg">Перейти к приемам</a>
+            {% elif user.patient %}
+                <a href="{% url 'patient_dashboard' %}" class="btn btn-primary btn-lg">Перейти в личный кабинет</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Войти в систему</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-people fs-1"></i>
+                <h5 class="card-title mt-3">Управление пациентами</h5>
+                <p class="card-text">Ведите полную историю пациентов, их контактные данные и медицинскую информацию</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-calendar-check fs-1"></i>
+                <h5 class="card-title mt-3">Электронная запись</h5>
+                <p class="card-text">Удобная система записи на прием к врачам с разными специализациями</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-graph-up fs-1"></i>
+                <h5 class="card-title mt-3">Статистика и отчеты</h5>
+                <p class="card-text">Анализируйте работу клиники с помощью встроенных инструментов аналитики</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

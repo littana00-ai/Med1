@@ -1,0 +1,35 @@
+{% extends 'Med/base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Мои рецепты</h1>
+
+{% if prescriptions %}
+    <div class="row">
+        {% for prescription in prescriptions %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">{{ prescription.medication }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Дозировка:</strong> {{ prescription.dosage }}</p>
+                        <p><strong>Длительность:</strong> {{ prescription.duration }}</p>
+                        <p><strong>Врач:</strong> {{ prescription.doctor.get_full_name }}</p>
+                        <p><strong>Дата выдачи:</strong> {{ prescription.issue_date|date:"d.m.Y" }}</p>
+                        {% if prescription.expiry_date %}
+                            <p><strong>Срок действия:</strong> {{ prescription.expiry_date|date:"d.m.Y" }}</p>
+                        {% endif %}
+                        {% if prescription.notes %}
+                            <p><strong>Примечания:</strong> {{ prescription.notes }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">Рецептов не найдено</div>
+{% endif %}
+
+<a href="{% url 'patient_dashboard' %}" class="btn btn-secondary">Назад</a>
+{% endblock %}
